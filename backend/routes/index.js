@@ -1,3 +1,4 @@
+import prisma from './prismaClient.js';
 
 const express = require("express");
 const index = express.Router();
