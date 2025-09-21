@@ -1,35 +1,20 @@
-// const authenticateUser = require("../config/passport");
-const jwt = require('jsonwebtoken');
 
-const { Router } = require("express");
-const { displayLogin } = require("../controllers/viewController");
+const express = require("express");
+const index = express.Router();
 
-const indexRouter = Router();
+const array = [];
 
-indexRouter.get("/", async (req, res, next) => {
-  return displayLogin(req, res, next);
+index.get("/", (req, res) => {
+  res.json({ name: "frodo" });
 });
 
-indexRouter.post("/login", (req, res) => {
+index.get("/test", (req, res) => res.json({ array }));
 
-  const user = {
-    id: 1,
-    username: 'brad',
-    email: 'brad@gmail.com'
-  }
-
-
-  jwt.sign({user:user}, 'secretkey', { expiresIn: '2 days' }, (err,token) => {
-    res.json({
-      token:token
-    });
-  });
+index.post("/test", (req, res) => {
+  array.push(req.body.item);
+  res.send('success!');
 });
 
-
-
-
-// indexRouter.post("/", authenticateUser);
-
+module.exports = index;
 
 module.exports = {indexRouter};
