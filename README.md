@@ -1,3 +1,11 @@
+Notes: https://www.theodinproject.com/paths/full-stack-javascript/courses/nodejs#testing-express
+
+Supertest docs: https://github.com/forwardemail/supertest#example
+
+Testing databases is useful upon complex queries, if we are sorting, filtering or doing other manipulations we may also want to consider testing. We don't want to test on production db so duplication of db to test is neccessary.  
+Testing controllers and routes is more straightforward, as we can test with promises, asynch or synch leveraging done callbacks. 
+
+-----------------------------------------------------------------------
 # PERN-Starter-Template
 Starter template, using PERN stack, keeping backend and frontend in seperate directories. Refer to README for installations and notes. 
 
